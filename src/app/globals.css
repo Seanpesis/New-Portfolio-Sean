@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #04040f;
+  --bg-secondary: #08081c;
+  --accent-indigo: #818cf8;
+  --accent-cyan: #22d3ee;
+  --accent-purple: #c084fc;
+  --accent-gold: #fbbf24;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  /* hide default cursor — custom JS cursor takes over */
+  cursor: none;
+}
+
+/* Override UA stylesheet cursor for all elements including interactive ones */
+*, *::before, *::after {
+  cursor: none !important;
+}
+
+/* Ensure interactive elements always receive pointer events — never block them */
+a, button, input, textarea, select, label, [role="button"], summary, [tabindex] {
+  pointer-events: auto !important;
+  cursor: none !important;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: #f8fafc;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--accent-indigo); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+
+/* Selection */
+::selection { background: rgba(129, 140, 248, 0.3); color: #fff; }
+
+/* Glass card */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #818cf8, #22d3ee, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradientX 4s ease infinite;
+}
+
+/* Glow effects */
+.glow-indigo { box-shadow: 0 0 20px rgba(129,140,248,0.3), 0 0 60px rgba(129,140,248,0.1); }
+.glow-cyan   { box-shadow: 0 0 20px rgba(34,211,238,0.3),  0 0 60px rgba(34,211,238,0.1);  }
+
+/* Gradient border */
+.gradient-border {
+  position: relative;
+  z-index: 0;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #818cf8, #22d3ee, #c084fc, #818cf8);
+  background-size: 300% 300%;
+  animation: borderSpin 4s linear infinite;
+  z-index: -1;
+}
+
+/* Card hover lift */
+.card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card-hover:hover { transform: translateY(-6px); }
+
+/* Skill bar */
+.skill-bar { height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+.skill-bar-fill { height: 100%; border-radius: 2px; }
+
+/* Tech belt scroll */
+@keyframes scrollLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.tech-belt-inner { animation: scrollLeft 25s linear infinite; }
+.tech-belt-inner:hover { animation-play-state: paused; }
+
+/* Background grid */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(129,140,248,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129,140,248,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Keyframes */
+@keyframes gradientX {
+  0%,100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+@keyframes borderSpin {
+  0%    { background-position: 0% 50%; }
+  50%   { background-position: 100% 50%; }
+  100%  { background-position: 0% 50%; }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-16px); }
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* Blink cursor */
+@keyframes blink {
+  from, to { opacity: 1; }
+  50%       { opacity: 0; }
+}
